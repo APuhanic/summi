@@ -23,15 +23,15 @@ class AccountsApi {
       },
     );
     return (response.data as List)
-        .map((e) => Account.fromJson(e as Map<String, dynamic>))
+        .map((json) => Account.fromJson(json as Map<String, dynamic>))
         .toList();
   }
 
-  Future<void> insert(Account a) async {
-    await _dio.post<void>('/accounts', data: a.toJson());
+  Future<void> insert(Account account) async {
+    await _dio.post<void>('/accounts', data: account.toJson());
   }
 
-  Future<void> update(Account a) async {
-    await _dio.put<void>('/accounts/${a.id}', data: a.toJson());
+  Future<void> update(Account account) async {
+    await _dio.put<void>('/accounts/${account.id}', data: account.toJson());
   }
 }

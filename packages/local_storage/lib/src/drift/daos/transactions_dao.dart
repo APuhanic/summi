@@ -13,21 +13,21 @@ class TransactionsDao extends DatabaseAccessor<AppDatabase>
 
   Stream<List<Transaction>> watchAll() {
     return (select(transactionEntries)
-          ..orderBy([(t) => OrderingTerm.desc(t.date)]))
+          ..orderBy([(table) => OrderingTerm.desc(table.date)]))
         .watch()
         .map((rows) => rows.map(_toModel).toList());
   }
 
   Future<List<Transaction>> getAll() async {
     final rows = await (select(transactionEntries)
-          ..orderBy([(t) => OrderingTerm.desc(t.date)]))
+          ..orderBy([(table) => OrderingTerm.desc(table.date)]))
         .get();
     return rows.map(_toModel).toList();
   }
 
   Future<void> upsertAll(List<Transaction> transactions) async {
-    await batch((b) {
-      b.insertAllOnConflictUpdate(
+    await batch((batch) {
+      batch.insertAllOnConflictUpdate(
         transactionEntries,
         transactions.map(_toCompanion).toList(),
       );
@@ -35,7 +35,7 @@ class TransactionsDao extends DatabaseAccessor<AppDatabase>
   }
 
   Future<void> deleteById(String id) async {
-    await (delete(transactionEntries)..where((t) => t.id.equals(id))).go();
+    await (delete(transactionEntries)..where((table) => table.id.equals(id))).go();
   }
 
   Transaction _toModel(TransactionEntry row) {
@@ -51,16 +51,16 @@ class TransactionsDao extends DatabaseAccessor<AppDatabase>
     );
   }
 
-  TransactionEntriesCompanion _toCompanion(Transaction t) {
+  TransactionEntriesCompanion _toCompanion(Transaction transaction) {
     return TransactionEntriesCompanion.insert(
-      id: t.id,
-      amount: t.amount,
-      category: t.category,
-      date: t.date,
-      description: t.description,
-      accountId: Value(t.accountId),
-      createdAt: Value(t.createdAt),
-      updatedAt: Value(t.updatedAt),
+      id: transaction.id,
+      amount: transaction.amount,
+      category: transaction.category,
+      date: transaction.date,
+      description: transaction.description,
+      accountId: Value(transaction.accountId),
+      createdAt: Value(transaction.createdAt),
+      updatedAt: Value(transaction.updatedAt),
     );
   }
 }

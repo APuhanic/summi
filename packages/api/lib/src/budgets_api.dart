@@ -23,15 +23,15 @@ class BudgetsApi {
       },
     );
     return (response.data as List)
-        .map((e) => Budget.fromJson(e as Map<String, dynamic>))
+        .map((json) => Budget.fromJson(json as Map<String, dynamic>))
         .toList();
   }
 
-  Future<void> insert(Budget b) async {
-    await _dio.post<void>('/budgets', data: b.toJson());
+  Future<void> insert(Budget budget) async {
+    await _dio.post<void>('/budgets', data: budget.toJson());
   }
 
-  Future<void> update(Budget b) async {
-    await _dio.put<void>('/budgets/${b.id}', data: b.toJson());
+  Future<void> update(Budget budget) async {
+    await _dio.put<void>('/budgets/${budget.id}', data: budget.toJson());
   }
 }

@@ -17,8 +17,8 @@ class BudgetsNotifier extends _$BudgetsNotifier {
     ref.read(syncServiceProvider).syncAll();
   }
 
-  Future<void> add(Budget b) async {
-    final result = await ref.read(budgetsRepositoryProvider).add(b);
+  Future<void> add(Budget budget) async {
+    final result = await ref.read(budgetsRepositoryProvider).add(budget);
     switch (result) {
       case Success():
         break;

@@ -39,26 +39,26 @@ class BudgetsRepository {
         DateTime.now().toIso8601String(),
       );
       return const Success(null);
-    } on DioException catch (e, st) {
-      logger.e('Budgets sync failed', error: e, stackTrace: st);
-      return Failure(NetworkError(e.message ?? 'Network error'));
-    } catch (e, st) {
-      logger.e('Budgets sync unknown error', error: e, stackTrace: st);
-      return Failure(UnknownError(e));
+    } on DioException catch (error, stackTrace) {
+      logger.e('Budgets sync failed', error: error, stackTrace: stackTrace);
+      return Failure(NetworkError(error.message ?? 'Network error'));
+    } catch (error, stackTrace) {
+      logger.e('Budgets sync unknown error', error: error, stackTrace: stackTrace);
+      return Failure(UnknownError(error));
     }
   }
 
-  Future<Result<void>> add(Budget b) async {
+  Future<Result<void>> add(Budget budget) async {
     try {
-      await api.insert(b);
-      await db.budgetsDao.upsertAll([b]);
+      await api.insert(budget);
+      await db.budgetsDao.upsertAll([budget]);
       return const Success(null);
-    } on DioException catch (e, st) {
-      logger.e('Add budget failed', error: e, stackTrace: st);
-      return Failure(NetworkError(e.message ?? 'Network error'));
-    } catch (e, st) {
-      logger.e('Add budget unknown error', error: e, stackTrace: st);
-      return Failure(UnknownError(e));
+    } on DioException catch (error, stackTrace) {
+      logger.e('Add budget failed', error: error, stackTrace: stackTrace);
+      return Failure(NetworkError(error.message ?? 'Network error'));
+    } catch (error, stackTrace) {
+      logger.e('Add budget unknown error', error: error, stackTrace: stackTrace);
+      return Failure(UnknownError(error));
     }
   }
 }

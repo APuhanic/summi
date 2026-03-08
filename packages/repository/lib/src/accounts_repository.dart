@@ -39,26 +39,26 @@ class AccountsRepository {
         DateTime.now().toIso8601String(),
       );
       return const Success(null);
-    } on DioException catch (e, st) {
-      logger.e('Accounts sync failed', error: e, stackTrace: st);
-      return Failure(NetworkError(e.message ?? 'Network error'));
-    } catch (e, st) {
-      logger.e('Accounts sync unknown error', error: e, stackTrace: st);
-      return Failure(UnknownError(e));
+    } on DioException catch (error, stackTrace) {
+      logger.e('Accounts sync failed', error: error, stackTrace: stackTrace);
+      return Failure(NetworkError(error.message ?? 'Network error'));
+    } catch (error, stackTrace) {
+      logger.e('Accounts sync unknown error', error: error, stackTrace: stackTrace);
+      return Failure(UnknownError(error));
     }
   }
 
-  Future<Result<void>> add(Account a) async {
+  Future<Result<void>> add(Account account) async {
     try {
-      await api.insert(a);
-      await db.accountsDao.upsertAll([a]);
+      await api.insert(account);
+      await db.accountsDao.upsertAll([account]);
       return const Success(null);
-    } on DioException catch (e, st) {
-      logger.e('Add account failed', error: e, stackTrace: st);
-      return Failure(NetworkError(e.message ?? 'Network error'));
-    } catch (e, st) {
-      logger.e('Add account unknown error', error: e, stackTrace: st);
-      return Failure(UnknownError(e));
+    } on DioException catch (error, stackTrace) {
+      logger.e('Add account failed', error: error, stackTrace: stackTrace);
+      return Failure(NetworkError(error.message ?? 'Network error'));
+    } catch (error, stackTrace) {
+      logger.e('Add account unknown error', error: error, stackTrace: stackTrace);
+      return Failure(UnknownError(error));
     }
   }
 }
