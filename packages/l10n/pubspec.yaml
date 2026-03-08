@@ -1,0 +1,20 @@
+name: l10n
+description: Localization with slang
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.11.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  slang: ^4.13.0
+  slang_flutter: ^4.13.0
+
+dev_dependencies:
+  build_runner: ^2.4.0
+  custom_lint:
+  slang_build_runner: ^4.13.0

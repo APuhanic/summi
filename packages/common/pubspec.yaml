@@ -1,0 +1,10 @@
+name: common
+description: Pure Dart utilities, extensions, constants, Result, AppError, AppConfig
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.11.1
+
+dependencies:
+  logger: ^2.5.0

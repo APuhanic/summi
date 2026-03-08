@@ -1,0 +1,74 @@
+{
+  "app": {
+    "name": "FinVault"
+  },
+  "nav": {
+    "transactions": "Transactions",
+    "accounts": "Accounts",
+    "budgets": "Budgets",
+    "analytics": "Analytics",
+    "settings": "Settings"
+  },
+  "transactions": {
+    "title": "Transactions",
+    "empty": "No transactions yet",
+    "add": "Add Transaction",
+    "edit": "Edit Transaction",
+    "delete": "Delete Transaction",
+    "deleteConfirm": "Are you sure you want to delete this transaction?",
+    "amount": "Amount",
+    "category": "Category",
+    "date": "Date",
+    "description": "Description",
+    "account": "Account"
+  },
+  "accounts": {
+    "title": "Accounts",
+    "empty": "No accounts yet",
+    "add": "Add Account",
+    "edit": "Edit Account",
+    "delete": "Delete Account",
+    "name": "Account Name",
+    "balance": "Balance",
+    "type": "Account Type"
+  },
+  "budgets": {
+    "title": "Budgets",
+    "empty": "No budgets yet",
+    "add": "Add Budget",
+    "edit": "Edit Budget",
+    "delete": "Delete Budget",
+    "name": "Budget Name",
+    "amount": "Amount",
+    "spent": "Spent",
+    "remaining": "Remaining",
+    "period": "Period"
+  },
+  "analytics": {
+    "title": "Analytics",
+    "spending": "Spending",
+    "income": "Income",
+    "netWorth": "Net Worth",
+    "categoryBreakdown": "Category Breakdown"
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "Language",
+    "theme": "Theme",
+    "currency": "Currency",
+    "about": "About"
+  },
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "ok": "OK",
+    "yes": "Yes",
+    "no": "No",
+    "error": "Error",
+    "loading": "Loading...",
+    "retry": "Retry",
+    "search": "Search"
+  }
+}

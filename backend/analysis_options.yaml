@@ -1,0 +1,5 @@
+include: ../analysis_options.yaml
+
+# Backend also uses dart_frog_lint on top of shared rules
+# include: package:dart_frog_lint/recommended.yaml
+# Note: dart_frog_lint is layered via dev_dependency, not double-include

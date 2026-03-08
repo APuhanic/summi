@@ -1,0 +1,13 @@
+config/
+.claude/
+.idea/
+.vscode/launch.json
+*.iml
+.dart_tool/
+.flutter-plugins-dependencies
+.packages
+build/
+*.g.dart
+*.freezed.dart
+*.drift.dart
+pubspec.lock

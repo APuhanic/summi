@@ -1,0 +1,84 @@
+name: finvault_workspace
+publish_to: none
+
+environment:
+  sdk: ^3.11.1
+
+dev_dependencies:
+  melos: ^7.4.0
+
+workspace:
+  - app
+  - packages/common
+  - packages/models
+  - packages/api
+  - packages/repository
+  - packages/l10n
+  - packages/local_storage
+  - packages/components
+  - packages/features/transactions
+  - packages/features/accounts
+  - packages/features/budgets
+  - packages/features/analytics
+  - packages/features/settings
+  - backend
+
+melos:
+  name: finvault
+
+  packages:
+    - app
+    - packages/common
+    - packages/models
+    - packages/api
+    - packages/repository
+    - packages/l10n
+    - packages/local_storage
+    - packages/components
+    - packages/features/**
+    - backend
+
+  command:
+    bootstrap:
+      runPubGetInParallel: false
+
+  scripts:
+    get:
+      run: melos exec -- flutter pub get
+      description: Run flutter pub get in all packages
+
+    generate:
+      run: melos exec -- dart run build_runner build --delete-conflicting-outputs
+      description: Run code generation in all packages
+      packageFilters:
+        dependsOn: build_runner
+
+    generate:watch:
+      run: melos exec -- dart run build_runner watch --delete-conflicting-outputs
+      description: Watch and regenerate code on changes
+      packageFilters:
+        dependsOn: build_runner
+
+    test:
+      run: melos exec -- flutter test
+      description: Run tests in all packages
+      packageFilters:
+        dirExists: test
+
+    analyze:
+      run: melos exec -- flutter analyze
+      description: Run flutter analyze in all packages
+
+    format:
+      run: melos exec -- dart format -l 120 .
+      description: Format all Dart files (120 char line width)
+
+    clean:
+      run: melos exec -- flutter clean
+      description: Clean all packages
+
+    backend:dev:
+      run: dart_frog dev
+      description: Start Dart Frog backend in development mode
+      packageFilters:
+        scope: backend
