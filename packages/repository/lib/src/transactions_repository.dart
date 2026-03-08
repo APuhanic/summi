@@ -39,40 +39,40 @@ class TransactionsRepository {
         DateTime.now().toIso8601String(),
       );
       return const Success(null);
-    } on DioException catch (e, st) {
-      logger.e('Transactions sync failed', error: e, stackTrace: st);
-      return Failure(NetworkError(e.message ?? 'Network error'));
-    } catch (e, st) {
-      logger.e('Transactions sync unknown error', error: e, stackTrace: st);
-      return Failure(UnknownError(e));
+    } on DioException catch (error, stackTrace) {
+      logger.e('Transactions sync failed', error: error, stackTrace: stackTrace);
+      return Failure(NetworkError(error.message ?? 'Network error'));
+    } catch (error, stackTrace) {
+      logger.e('Transactions sync unknown error', error: error, stackTrace: stackTrace);
+      return Failure(UnknownError(error));
     }
   }
 
-  Future<Result<void>> add(Transaction t) async {
+  Future<Result<void>> add(Transaction transaction) async {
     try {
-      await api.insert(t);
-      await db.transactionsDao.upsertAll([t]);
+      await api.insert(transaction);
+      await db.transactionsDao.upsertAll([transaction]);
       return const Success(null);
-    } on DioException catch (e, st) {
-      logger.e('Add transaction failed', error: e, stackTrace: st);
-      return Failure(NetworkError(e.message ?? 'Network error'));
-    } catch (e, st) {
-      logger.e('Add transaction unknown error', error: e, stackTrace: st);
-      return Failure(UnknownError(e));
+    } on DioException catch (error, stackTrace) {
+      logger.e('Add transaction failed', error: error, stackTrace: stackTrace);
+      return Failure(NetworkError(error.message ?? 'Network error'));
+    } catch (error, stackTrace) {
+      logger.e('Add transaction unknown error', error: error, stackTrace: stackTrace);
+      return Failure(UnknownError(error));
     }
   }
 
-  Future<Result<void>> update(Transaction t) async {
+  Future<Result<void>> update(Transaction transaction) async {
     try {
-      await api.update(t);
-      await db.transactionsDao.upsertAll([t]);
+      await api.update(transaction);
+      await db.transactionsDao.upsertAll([transaction]);
       return const Success(null);
-    } on DioException catch (e, st) {
-      logger.e('Update transaction failed', error: e, stackTrace: st);
-      return Failure(NetworkError(e.message ?? 'Network error'));
-    } catch (e, st) {
-      logger.e('Update transaction unknown error', error: e, stackTrace: st);
-      return Failure(UnknownError(e));
+    } on DioException catch (error, stackTrace) {
+      logger.e('Update transaction failed', error: error, stackTrace: stackTrace);
+      return Failure(NetworkError(error.message ?? 'Network error'));
+    } catch (error, stackTrace) {
+      logger.e('Update transaction unknown error', error: error, stackTrace: stackTrace);
+      return Failure(UnknownError(error));
     }
   }
 
@@ -81,12 +81,12 @@ class TransactionsRepository {
       await api.delete(id);
       await db.transactionsDao.deleteById(id);
       return const Success(null);
-    } on DioException catch (e, st) {
-      logger.e('Delete transaction failed', error: e, stackTrace: st);
-      return Failure(NetworkError(e.message ?? 'Network error'));
-    } catch (e, st) {
-      logger.e('Delete transaction unknown error', error: e, stackTrace: st);
-      return Failure(UnknownError(e));
+    } on DioException catch (error, stackTrace) {
+      logger.e('Delete transaction failed', error: error, stackTrace: stackTrace);
+      return Failure(NetworkError(error.message ?? 'Network error'));
+    } catch (error, stackTrace) {
+      logger.e('Delete transaction unknown error', error: error, stackTrace: stackTrace);
+      return Failure(UnknownError(error));
     }
   }
 }

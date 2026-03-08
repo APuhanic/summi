@@ -15,7 +15,7 @@ part 'database.g.dart';
 class AppDatabase extends _$AppDatabase {
   AppDatabase() : super(openConnection());
 
-  AppDatabase.forTesting(super.e);
+  AppDatabase.forTesting(super.executor);
 
   @override
   int get schemaVersion => 1;

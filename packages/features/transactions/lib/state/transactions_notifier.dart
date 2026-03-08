@@ -17,8 +17,8 @@ class TransactionsNotifier extends _$TransactionsNotifier {
     ref.read(syncServiceProvider).syncAll();
   }
 
-  Future<void> add(Transaction t) async {
-    final result = await ref.read(transactionsRepositoryProvider).add(t);
+  Future<void> add(Transaction transaction) async {
+    final result = await ref.read(transactionsRepositoryProvider).add(transaction);
     switch (result) {
       case Success():
         break;
@@ -27,8 +27,8 @@ class TransactionsNotifier extends _$TransactionsNotifier {
     }
   }
 
-  Future<void> updateTransaction(Transaction t) async {
-    final result = await ref.read(transactionsRepositoryProvider).update(t);
+  Future<void> updateTransaction(Transaction transaction) async {
+    final result = await ref.read(transactionsRepositoryProvider).update(transaction);
     switch (result) {
       case Success():
         break;

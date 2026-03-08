@@ -18,8 +18,8 @@ class BudgetsDao extends DatabaseAccessor<AppDatabase>
   }
 
   Future<void> upsertAll(List<Budget> budgets) async {
-    await batch((b) {
-      b.insertAllOnConflictUpdate(
+    await batch((batch) {
+      batch.insertAllOnConflictUpdate(
         budgetEntries,
         budgets.map(_toCompanion).toList(),
       );
@@ -39,16 +39,16 @@ class BudgetsDao extends DatabaseAccessor<AppDatabase>
     );
   }
 
-  BudgetEntriesCompanion _toCompanion(Budget b) {
+  BudgetEntriesCompanion _toCompanion(Budget budget) {
     return BudgetEntriesCompanion.insert(
-      id: b.id,
-      category: b.category,
-      budgetLimit: b.limit,
-      spent: b.spent,
-      startDate: b.startDate,
-      endDate: b.endDate,
-      createdAt: Value(b.createdAt),
-      updatedAt: Value(b.updatedAt),
+      id: budget.id,
+      category: budget.category,
+      budgetLimit: budget.limit,
+      spent: budget.spent,
+      startDate: budget.startDate,
+      endDate: budget.endDate,
+      createdAt: Value(budget.createdAt),
+      updatedAt: Value(budget.updatedAt),
     );
   }
 }

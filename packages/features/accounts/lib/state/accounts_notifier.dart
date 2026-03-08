@@ -17,8 +17,8 @@ class AccountsNotifier extends _$AccountsNotifier {
     ref.read(syncServiceProvider).syncAll();
   }
 
-  Future<void> add(Account a) async {
-    final result = await ref.read(accountsRepositoryProvider).add(a);
+  Future<void> add(Account account) async {
+    final result = await ref.read(accountsRepositoryProvider).add(account);
     switch (result) {
       case Success():
         break;

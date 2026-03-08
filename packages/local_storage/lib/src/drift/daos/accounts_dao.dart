@@ -13,14 +13,14 @@ class AccountsDao extends DatabaseAccessor<AppDatabase>
 
   Stream<List<Account>> watchAll() {
     return (select(accountEntries)
-          ..orderBy([(a) => OrderingTerm.asc(a.name)]))
+          ..orderBy([(table) => OrderingTerm.asc(table.name)]))
         .watch()
         .map((rows) => rows.map(_toModel).toList());
   }
 
   Future<void> upsertAll(List<Account> accounts) async {
-    await batch((b) {
-      b.insertAllOnConflictUpdate(
+    await batch((batch) {
+      batch.insertAllOnConflictUpdate(
         accountEntries,
         accounts.map(_toCompanion).toList(),
       );
@@ -39,15 +39,15 @@ class AccountsDao extends DatabaseAccessor<AppDatabase>
     );
   }
 
-  AccountEntriesCompanion _toCompanion(Account a) {
+  AccountEntriesCompanion _toCompanion(Account account) {
     return AccountEntriesCompanion.insert(
-      id: a.id,
-      name: a.name,
-      type: a.type,
-      balance: a.balance,
-      institution: Value(a.institution),
-      createdAt: Value(a.createdAt),
-      updatedAt: Value(a.updatedAt),
+      id: account.id,
+      name: account.name,
+      type: account.type,
+      balance: account.balance,
+      institution: Value(account.institution),
+      createdAt: Value(account.createdAt),
+      updatedAt: Value(account.updatedAt),
     );
   }
 }

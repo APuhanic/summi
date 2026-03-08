@@ -23,16 +23,16 @@ class TransactionsApi {
       },
     );
     return (response.data as List)
-        .map((e) => Transaction.fromJson(e as Map<String, dynamic>))
+        .map((json) => Transaction.fromJson(json as Map<String, dynamic>))
         .toList();
   }
 
-  Future<void> insert(Transaction t) async {
-    await _dio.post<void>('/transactions', data: t.toJson());
+  Future<void> insert(Transaction transaction) async {
+    await _dio.post<void>('/transactions', data: transaction.toJson());
   }
 
-  Future<void> update(Transaction t) async {
-    await _dio.put<void>('/transactions/${t.id}', data: t.toJson());
+  Future<void> update(Transaction transaction) async {
+    await _dio.put<void>('/transactions/${transaction.id}', data: transaction.toJson());
   }
 
   Future<void> delete(String id) async {
