@@ -7,37 +7,54 @@ class DesktopShell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final currentIndex = _currentIndex(context);
+
     return Scaffold(
       body: Row(
         children: [
           NavigationRail(
-            selectedIndex: _currentIndex(context),
+            selectedIndex: currentIndex,
             onDestinationSelected: (index) => _onTap(context, index),
-            labelType: NavigationRailLabelType.all,
+            labelType: NavigationRailLabelType.selected,
+            backgroundColor: colorScheme.surfaceContainerLow,
+            indicatorColor: colorScheme.secondaryContainer,
+            leading: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 16),
+              child: Icon(
+                Icons.account_balance_wallet,
+                size: 32,
+                color: colorScheme.primary,
+              ),
+            ),
             destinations: const [
               NavigationRailDestination(
-                icon: Icon(Icons.dashboard),
+                icon: Icon(Icons.dashboard_outlined),
+                selectedIcon: Icon(Icons.dashboard),
                 label: Text('Dashboard'),
               ),
               NavigationRailDestination(
-                icon: Icon(Icons.receipt_long),
+                icon: Icon(Icons.receipt_long_outlined),
+                selectedIcon: Icon(Icons.receipt_long),
                 label: Text('Transactions'),
               ),
               NavigationRailDestination(
-                icon: Icon(Icons.account_balance),
+                icon: Icon(Icons.account_balance_outlined),
+                selectedIcon: Icon(Icons.account_balance),
                 label: Text('Accounts'),
               ),
               NavigationRailDestination(
-                icon: Icon(Icons.pie_chart),
+                icon: Icon(Icons.pie_chart_outline),
+                selectedIcon: Icon(Icons.pie_chart),
                 label: Text('Budgets'),
               ),
               NavigationRailDestination(
-                icon: Icon(Icons.settings),
+                icon: Icon(Icons.settings_outlined),
+                selectedIcon: Icon(Icons.settings),
                 label: Text('Settings'),
               ),
             ],
           ),
-          const VerticalDivider(thickness: 1, width: 1),
           Expanded(child: child),
         ],
       ),

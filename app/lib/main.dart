@@ -18,6 +18,20 @@ class FinVaultApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final prefsAsync = ref.watch(appPreferencesProvider);
+
+    return switch (prefsAsync) {
+      AsyncData() => _buildApp(context, ref),
+      AsyncError(:final error) => MaterialApp(
+          home: Scaffold(body: Center(child: Text('Failed to load: $error'))),
+        ),
+      _ => const MaterialApp(
+          home: Scaffold(body: Center(child: CircularProgressIndicator())),
+        ),
+    };
+  }
+
+  Widget _buildApp(BuildContext context, WidgetRef ref) {
     final router = ref.watch(routerProvider);
     final themeMode = ref.watch(themeModeProvider);
 
