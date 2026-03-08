@@ -21,6 +21,7 @@ workspace:
   - packages/features/budgets
   - packages/features/analytics
   - packages/features/settings
+  - packages/features/auth
   - backend
 
 melos:

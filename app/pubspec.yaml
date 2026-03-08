@@ -14,6 +14,8 @@ dependencies:
     path: ../packages/features/analytics
   api:
     path: ../packages/api
+  auth:
+    path: ../packages/features/auth
   budgets:
     path: ../packages/features/budgets
   common:

@@ -1,5 +1,7 @@
 import 'package:accounts/accounts.dart';
+import 'package:auth/auth.dart';
 import 'package:budgets/budgets.dart';
+import 'package:flutter/foundation.dart';
 import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:settings/settings.dart';
@@ -12,9 +14,31 @@ part 'router.g.dart';
 
 @Riverpod(keepAlive: true)
 GoRouter router(Ref ref) {
+  final refreshNotifier = _AuthRefreshNotifier();
+
+  ref.listen(authProvider, (_, _) {
+    refreshNotifier.notify();
+  });
+
+  ref.onDispose(refreshNotifier.dispose);
+
   return GoRouter(
     initialLocation: '/',
+    refreshListenable: refreshNotifier,
+    redirect: (context, state) {
+      final authState = ref.read(authProvider);
+      final isAuthenticated = authState is Authenticated;
+      final isLoginRoute = state.matchedLocation == '/login';
+
+      if (!isAuthenticated && !isLoginRoute) return '/login';
+      if (isAuthenticated && isLoginRoute) return '/';
+      return null;
+    },
     routes: [
+      GoRoute(
+        path: '/login',
+        builder: (context, state) => const LoginScreen(),
+      ),
       ShellRoute(
         builder: (context, state, child) => AdaptiveShell(child: child),
         routes: [
@@ -42,4 +66,8 @@ GoRouter router(Ref ref) {
       ),
     ],
   );
+}
+
+class _AuthRefreshNotifier extends ChangeNotifier {
+  void notify() => notifyListeners();
 }

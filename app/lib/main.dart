@@ -1,15 +1,26 @@
+import 'package:common/common.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:l10n/l10n.dart';
 import 'package:local_storage/local_storage.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'routing/router.dart';
 import 'theme/app_theme.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  LocaleSettings.useDeviceLocale();
+
+  await Supabase.initialize(
+    url: AppConfig.supabaseUrl,
+    anonKey: AppConfig.supabaseAnonKey,
+    authOptions: FlutterAuthClientOptions(
+      localStorage: SecureLocalStorage(),
+    ),
+  );
+
+  await LocaleSettings.useDeviceLocale();
   runApp(TranslationProvider(child: const ProviderScope(child: FinVaultApp())));
 }
 

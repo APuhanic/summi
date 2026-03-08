@@ -3,6 +3,7 @@ import 'package:dio/dio.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import 'api_client.dart';
+import 'auth_interceptor.dart';
 
 part 'dio_provider.g.dart';
 
@@ -13,10 +14,13 @@ Dio dioClient(Ref ref) {
     connectTimeout: AppConstants.apiTimeout,
     receiveTimeout: AppConstants.apiTimeout,
   ))
-    ..interceptors.add(LogInterceptor(
-      requestBody: AppConfig.isDev,
-      responseBody: AppConfig.isDev,
-    ));
+    ..interceptors.addAll([
+      AuthInterceptor(),
+      LogInterceptor(
+        requestBody: AppConfig.isDev,
+        responseBody: AppConfig.isDev,
+      ),
+    ]);
 }
 
 @Riverpod(keepAlive: true)
