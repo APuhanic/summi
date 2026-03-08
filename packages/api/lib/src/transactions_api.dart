@@ -1,41 +1,32 @@
-import 'package:dio/dio.dart';
 import 'package:models/models.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import 'api_client.dart';
 import 'dio_provider.dart';
 
 part 'transactions_api.g.dart';
 
 @Riverpod(keepAlive: true)
 TransactionsApi transactionsApi(Ref ref) {
-  return TransactionsApi(ref.watch(dioClientProvider));
+  return TransactionsApi(ref.watch(apiClientProvider));
 }
 
 class TransactionsApi {
-  const TransactionsApi(this._dio);
-  final Dio _dio;
+  const TransactionsApi(this._client);
+  final ApiClient _client;
 
-  Future<List<Transaction>> fetchAll({String? updatedAfter}) async {
-    final response = await _dio.get<List<dynamic>>(
-      '/transactions',
-      queryParameters: {
-        'updated_after': ?updatedAfter,
-      },
-    );
-    return (response.data as List)
-        .map((json) => Transaction.fromJson(json as Map<String, dynamic>))
-        .toList();
-  }
+  Future<List<Transaction>> fetchAll({String? updatedAfter}) => _client.getList(
+        '/transactions',
+        fromJson: Transaction.fromJson,
+        queryParameters: {
+          'updated_after': ?updatedAfter,
+        },
+      );
 
-  Future<void> insert(Transaction transaction) async {
-    await _dio.post<void>('/transactions', data: transaction.toJson());
-  }
+  Future<void> insert(Transaction transaction) => _client.post('/transactions', data: transaction.toJson());
 
-  Future<void> update(Transaction transaction) async {
-    await _dio.put<void>('/transactions/${transaction.id}', data: transaction.toJson());
-  }
+  Future<void> update(Transaction transaction) =>
+      _client.put('/transactions/${transaction.id}', data: transaction.toJson());
 
-  Future<void> delete(String id) async {
-    await _dio.delete<void>('/transactions/$id');
-  }
+  Future<void> delete(String id) => _client.delete('/transactions/$id');
 }
