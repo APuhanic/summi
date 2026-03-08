@@ -2,6 +2,7 @@ import 'package:models/models.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import 'api_client.dart';
+import 'api_endpoints.dart';
 import 'dio_provider.dart';
 
 part 'transactions_api.g.dart';
@@ -16,17 +17,18 @@ class TransactionsApi {
   final ApiClient _client;
 
   Future<List<Transaction>> fetchAll({String? updatedAfter}) => _client.getList(
-        '/transactions',
+        ApiEndpoints.transactions,
         fromJson: Transaction.fromJson,
         queryParameters: {
           'updated_after': ?updatedAfter,
         },
       );
 
-  Future<void> insert(Transaction transaction) => _client.post('/transactions', data: transaction.toJson());
+  Future<void> insert(Transaction transaction) =>
+      _client.post(ApiEndpoints.transactions, data: transaction.toJson());
 
   Future<void> update(Transaction transaction) =>
-      _client.put('/transactions/${transaction.id}', data: transaction.toJson());
+      _client.put('${ApiEndpoints.transactions}/${transaction.id}', data: transaction.toJson());
 
-  Future<void> delete(String id) => _client.delete('/transactions/$id');
+  Future<void> delete(String id) => _client.delete('${ApiEndpoints.transactions}/$id');
 }
