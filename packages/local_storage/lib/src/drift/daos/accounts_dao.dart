@@ -30,6 +30,7 @@ class AccountsDao extends DatabaseAccessor<AppDatabase>
   Account _toModel(AccountEntry row) {
     return Account(
       id: row.id,
+      userId: row.userId,
       name: row.name,
       type: row.type,
       balance: row.balance,
@@ -42,6 +43,7 @@ class AccountsDao extends DatabaseAccessor<AppDatabase>
   AccountEntriesCompanion _toCompanion(Account account) {
     return AccountEntriesCompanion.insert(
       id: account.id,
+      userId: account.userId,
       name: account.name,
       type: account.type,
       balance: account.balance,

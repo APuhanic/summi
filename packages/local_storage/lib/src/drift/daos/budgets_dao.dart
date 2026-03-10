@@ -29,6 +29,7 @@ class BudgetsDao extends DatabaseAccessor<AppDatabase>
   Budget _toModel(BudgetEntry row) {
     return Budget(
       id: row.id,
+      userId: row.userId,
       category: row.category,
       limit: row.budgetLimit,
       spent: row.spent,
@@ -42,6 +43,7 @@ class BudgetsDao extends DatabaseAccessor<AppDatabase>
   BudgetEntriesCompanion _toCompanion(Budget budget) {
     return BudgetEntriesCompanion.insert(
       id: budget.id,
+      userId: budget.userId,
       category: budget.category,
       budgetLimit: budget.limit,
       spent: budget.spent,

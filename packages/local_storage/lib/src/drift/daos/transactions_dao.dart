@@ -41,6 +41,7 @@ class TransactionsDao extends DatabaseAccessor<AppDatabase>
   Transaction _toModel(TransactionEntry row) {
     return Transaction(
       id: row.id,
+      userId: row.userId,
       amount: row.amount,
       category: row.category,
       date: row.date,
@@ -54,6 +55,7 @@ class TransactionsDao extends DatabaseAccessor<AppDatabase>
   TransactionEntriesCompanion _toCompanion(Transaction transaction) {
     return TransactionEntriesCompanion.insert(
       id: transaction.id,
+      userId: transaction.userId,
       amount: transaction.amount,
       category: transaction.category,
       date: transaction.date,

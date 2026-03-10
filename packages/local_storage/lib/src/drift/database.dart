@@ -18,5 +18,19 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.forTesting(super.executor);
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
+
+  @override
+  MigrationStrategy get migration => MigrationStrategy(
+        onUpgrade: (migrator, from, to) async {
+          if (from < 2) {
+            // Drift is a cache — Supabase is source of truth.
+            // Easiest migration: drop and recreate all tables.
+            await migrator.deleteTable('transaction_entries');
+            await migrator.deleteTable('account_entries');
+            await migrator.deleteTable('budget_entries');
+            await migrator.createAll();
+          }
+        },
+      );
 }
