@@ -53,10 +53,17 @@ class AuthNotifier extends _$AuthNotifier {
     return const Unauthenticated();
   }
 
-  Future<void> signInWithGoogle() async {
-    await Supabase.instance.client.auth.signInWithOAuth(
-      OAuthProvider.google,
-      redirectTo: 'io.supabase.finvault://login-callback',
+  Future<void> signIn({required String email, required String password}) async {
+    await Supabase.instance.client.auth.signInWithPassword(
+      email: email,
+      password: password,
+    );
+  }
+
+  Future<void> signUp({required String email, required String password}) async {
+    await Supabase.instance.client.auth.signUp(
+      email: email,
+      password: password,
     );
   }
 
