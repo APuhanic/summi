@@ -1,9 +1,9 @@
 import 'package:api/api.dart';
 import 'package:common/common.dart';
-import 'package:dio/dio.dart';
 import 'package:local_storage/local_storage.dart';
 import 'package:models/models.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 part 'transactions_repository.g.dart';
 
@@ -39,9 +39,9 @@ class TransactionsRepository {
         DateTime.now().toIso8601String(),
       );
       return const Success(null);
-    } on DioException catch (error, stackTrace) {
+    } on PostgrestException catch (error, stackTrace) {
       logger.e('Transactions sync failed', error: error, stackTrace: stackTrace);
-      return Failure(NetworkError(error.message ?? 'Network error'));
+      return Failure(NetworkError(error.message));
     } catch (error, stackTrace) {
       logger.e('Transactions sync unknown error', error: error, stackTrace: stackTrace);
       return Failure(UnknownError(error));
@@ -50,12 +50,12 @@ class TransactionsRepository {
 
   Future<Result<void>> add(Transaction transaction) async {
     try {
-      await api.insert(transaction);
-      await db.transactionsDao.upsertAll([transaction]);
+      final created = await api.insert(transaction);
+      await db.transactionsDao.upsertAll([created]);
       return const Success(null);
-    } on DioException catch (error, stackTrace) {
+    } on PostgrestException catch (error, stackTrace) {
       logger.e('Add transaction failed', error: error, stackTrace: stackTrace);
-      return Failure(NetworkError(error.message ?? 'Network error'));
+      return Failure(NetworkError(error.message));
     } catch (error, stackTrace) {
       logger.e('Add transaction unknown error', error: error, stackTrace: stackTrace);
       return Failure(UnknownError(error));
@@ -64,12 +64,12 @@ class TransactionsRepository {
 
   Future<Result<void>> update(Transaction transaction) async {
     try {
-      await api.update(transaction);
-      await db.transactionsDao.upsertAll([transaction]);
+      final updated = await api.update(transaction);
+      await db.transactionsDao.upsertAll([updated]);
       return const Success(null);
-    } on DioException catch (error, stackTrace) {
+    } on PostgrestException catch (error, stackTrace) {
       logger.e('Update transaction failed', error: error, stackTrace: stackTrace);
-      return Failure(NetworkError(error.message ?? 'Network error'));
+      return Failure(NetworkError(error.message));
     } catch (error, stackTrace) {
       logger.e('Update transaction unknown error', error: error, stackTrace: stackTrace);
       return Failure(UnknownError(error));
@@ -81,9 +81,9 @@ class TransactionsRepository {
       await api.delete(id);
       await db.transactionsDao.deleteById(id);
       return const Success(null);
-    } on DioException catch (error, stackTrace) {
+    } on PostgrestException catch (error, stackTrace) {
       logger.e('Delete transaction failed', error: error, stackTrace: stackTrace);
-      return Failure(NetworkError(error.message ?? 'Network error'));
+      return Failure(NetworkError(error.message));
     } catch (error, stackTrace) {
       logger.e('Delete transaction unknown error', error: error, stackTrace: stackTrace);
       return Failure(UnknownError(error));

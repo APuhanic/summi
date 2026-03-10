@@ -1,9 +1,9 @@
 import 'package:api/api.dart';
 import 'package:common/common.dart';
-import 'package:dio/dio.dart';
 import 'package:local_storage/local_storage.dart';
 import 'package:models/models.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 part 'budgets_repository.g.dart';
 
@@ -39,9 +39,9 @@ class BudgetsRepository {
         DateTime.now().toIso8601String(),
       );
       return const Success(null);
-    } on DioException catch (error, stackTrace) {
+    } on PostgrestException catch (error, stackTrace) {
       logger.e('Budgets sync failed', error: error, stackTrace: stackTrace);
-      return Failure(NetworkError(error.message ?? 'Network error'));
+      return Failure(NetworkError(error.message));
     } catch (error, stackTrace) {
       logger.e('Budgets sync unknown error', error: error, stackTrace: stackTrace);
       return Failure(UnknownError(error));
@@ -50,14 +50,41 @@ class BudgetsRepository {
 
   Future<Result<void>> add(Budget budget) async {
     try {
-      await api.insert(budget);
-      await db.budgetsDao.upsertAll([budget]);
+      final created = await api.insert(budget);
+      await db.budgetsDao.upsertAll([created]);
       return const Success(null);
-    } on DioException catch (error, stackTrace) {
+    } on PostgrestException catch (error, stackTrace) {
       logger.e('Add budget failed', error: error, stackTrace: stackTrace);
-      return Failure(NetworkError(error.message ?? 'Network error'));
+      return Failure(NetworkError(error.message));
     } catch (error, stackTrace) {
       logger.e('Add budget unknown error', error: error, stackTrace: stackTrace);
+      return Failure(UnknownError(error));
+    }
+  }
+
+  Future<Result<void>> update(Budget budget) async {
+    try {
+      final updated = await api.update(budget);
+      await db.budgetsDao.upsertAll([updated]);
+      return const Success(null);
+    } on PostgrestException catch (error, stackTrace) {
+      logger.e('Update budget failed', error: error, stackTrace: stackTrace);
+      return Failure(NetworkError(error.message));
+    } catch (error, stackTrace) {
+      logger.e('Update budget unknown error', error: error, stackTrace: stackTrace);
+      return Failure(UnknownError(error));
+    }
+  }
+
+  Future<Result<void>> delete(String id) async {
+    try {
+      await api.delete(id);
+      return const Success(null);
+    } on PostgrestException catch (error, stackTrace) {
+      logger.e('Delete budget failed', error: error, stackTrace: stackTrace);
+      return Failure(NetworkError(error.message));
+    } catch (error, stackTrace) {
+      logger.e('Delete budget unknown error', error: error, stackTrace: stackTrace);
       return Failure(UnknownError(error));
     }
   }
