@@ -7,6 +7,7 @@ part 'category.g.dart';
 abstract class Category with _$Category {
   const factory Category({
     required String id,
+    @JsonKey(name: 'user_id') required String userId,
     required String name,
     String? icon,
     String? color,
