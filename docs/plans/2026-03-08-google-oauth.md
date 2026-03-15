@@ -28,7 +28,7 @@ Expected: `supabase --version` prints version number.
 
 **Step 2: Initialize Supabase in project root**
 
-Run (from `D:\Projects\FinVault`):
+Run (from `D:\Projects\Summi`):
 ```bash
 supabase init
 ```
@@ -259,7 +259,7 @@ class AuthNotifier extends _$AuthNotifier {
   Future<void> signInWithGoogle() async {
     await Supabase.instance.client.auth.signInWithOAuth(
       OAuthProvider.google,
-      redirectTo: 'io.supabase.finvault://login-callback',
+      redirectTo: 'io.supabase.summi://login-callback',
     );
   }
 
@@ -358,7 +358,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               ),
               const SizedBox(height: 24),
               Text(
-                'FinVault',
+                'Summi',
                 style: Theme.of(context).textTheme.headlineLarge,
               ),
               const SizedBox(height: 8),
@@ -623,11 +623,11 @@ Future<void> main() async {
   );
 
   LocaleSettings.useDeviceLocale();
-  runApp(TranslationProvider(child: const ProviderScope(child: FinVaultApp())));
+  runApp(TranslationProvider(child: const ProviderScope(child: SummiApp())));
 }
 
-class FinVaultApp extends ConsumerWidget {
-  const FinVaultApp({super.key});
+class SummiApp extends ConsumerWidget {
+  const SummiApp({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -856,13 +856,13 @@ Edit `app/android/app/src/main/AndroidManifest.xml` — inside the `<activity>` 
     <action android:name="android.intent.action.VIEW" />
     <category android:name="android.intent.category.DEFAULT" />
     <category android:name="android.intent.category.BROWSABLE" />
-    <data android:scheme="io.supabase.finvault" android:host="login-callback" />
+    <data android:scheme="io.supabase.summi" android:host="login-callback" />
 </intent-filter>
 ```
 
 **Step 2: Verify the redirect URI matches**
 
-The `redirectTo` parameter in `AuthNotifier.signInWithGoogle()` is `io.supabase.finvault://login-callback`. This must match the `android:scheme` and `android:host` in the intent filter.
+The `redirectTo` parameter in `AuthNotifier.signInWithGoogle()` is `io.supabase.summi://login-callback`. This must match the `android:scheme` and `android:host` in the intent filter.
 
 **Step 3: Commit**
 

@@ -1,4 +1,4 @@
-# FinVault Monorepo Setup Implementation Plan
+# Summi Monorepo Setup Implementation Plan
 
 > **For Claude:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task.
 
@@ -35,25 +35,25 @@ dart_frog --version
 ### Task 2: Restructure — move Flutter app to `app/`
 
 **Files:**
-- Move: `finvault/` → `app/`
+- Move: `summi/` → `app/`
 - Create: `melos.yaml`
 - Create: `.gitignore`
 
 **Step 1:** Move the existing Flutter app directory
 
 ```bash
-cd D:/Projects/FinVault
-mv finvault app
+cd D:/Projects/Summi
+mv summi app
 ```
 
-**Step 2:** Update `app/pubspec.yaml` name to `finvault_app`
+**Step 2:** Update `app/pubspec.yaml` name to `summi_app`
 
-Change `name: finvault` → `name: finvault_app`
+Change `name: summi` → `name: summi_app`
 
 **Step 3:** Create `melos.yaml` at project root
 
 ```yaml
-name: finvault
+name: summi
 
 packages:
   - app
@@ -135,7 +135,7 @@ pubspec.lock
 **Step 5:** Verify the move didn't break anything
 
 ```bash
-cd D:/Projects/FinVault/app && flutter pub get
+cd D:/Projects/Summi/app && flutter pub get
 ```
 
 **Step 6:** Commit
@@ -251,7 +251,7 @@ final logger = Logger(
 ```dart
 abstract final class AppConstants {
   static const Duration apiTimeout = Duration(seconds: 30);
-  static const String appName = 'FinVault';
+  static const String appName = 'Summi';
   static const int maxTransactionsPerPage = 50;
 }
 ```
@@ -1008,7 +1008,7 @@ class AppDatabase extends _$AppDatabase {
   static LazyDatabase _openConnection() {
     return LazyDatabase(() async {
       final dbFolder = await getApplicationDocumentsDirectory();
-      final file = File(p.join(dbFolder.path, 'finvault.sqlite'));
+      final file = File(p.join(dbFolder.path, 'summi.sqlite'));
       return NativeDatabase.createInBackground(file);
     });
   }
@@ -2438,8 +2438,8 @@ export 'screens/settings_screen.dart';
 **Step 1:** Update `app/pubspec.yaml`
 
 ```yaml
-name: finvault_app
-description: FinVault — personal finance tracking app
+name: summi_app
+description: Summi — personal finance tracking app
 publish_to: none
 version: 0.1.0+1
 
@@ -2743,7 +2743,7 @@ class DashboardPage extends ConsumerWidget {
     final budgetsState = ref.watch(budgetsNotifierProvider);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('FinVault')),
+      appBar: AppBar(title: const Text('Summi')),
       body: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -2812,18 +2812,18 @@ import 'theme/app_theme.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(const ProviderScope(child: FinVaultApp()));
+  runApp(const ProviderScope(child: SummiApp()));
 }
 
-class FinVaultApp extends ConsumerWidget {
-  const FinVaultApp({super.key});
+class SummiApp extends ConsumerWidget {
+  const SummiApp({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final router = ref.watch(routerProvider);
 
     return MaterialApp.router(
-      title: 'FinVault',
+      title: 'Summi',
       theme: AppTheme.light(),
       darkTheme: AppTheme.dark(),
       routerConfig: router,
@@ -2853,7 +2853,7 @@ git add app && git commit -m "feat: wire up app shell with routing, adaptive lay
 **Step 1:** Initialize Dart Frog project
 
 ```bash
-cd D:/Projects/FinVault && dart_frog create backend
+cd D:/Projects/Summi && dart_frog create backend
 ```
 
 **Step 2:** Add routes `routes/analyze/index.dart` and `routes/import/index.dart`
@@ -2903,7 +2903,7 @@ cd D:/Projects/FinVault && dart_frog create backend
 **Step 1:** Run `melos bootstrap` from project root
 
 ```bash
-cd D:/Projects/FinVault && melos bootstrap
+cd D:/Projects/Summi && melos bootstrap
 ```
 
 **Step 2:** Run code generation across all packages

@@ -1,6 +1,6 @@
 {
-    "name": "finvault",
-    "short_name": "finvault",
+    "name": "summi",
+    "short_name": "summi",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

@@ -1,3 +1,3 @@
-# finvault
+# summi
 
 A new Flutter project.

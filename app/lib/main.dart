@@ -21,11 +21,11 @@ Future<void> main() async {
   );
 
   await LocaleSettings.useDeviceLocale();
-  runApp(TranslationProvider(child: const ProviderScope(child: FinVaultApp())));
+  runApp(TranslationProvider(child: const ProviderScope(child: SummiApp())));
 }
 
-class FinVaultApp extends ConsumerWidget {
-  const FinVaultApp({super.key});
+class SummiApp extends ConsumerWidget {
+  const SummiApp({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

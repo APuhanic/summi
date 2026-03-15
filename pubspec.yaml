@@ -1,4 +1,4 @@
-name: finvault_workspace
+name: summi_workspace
 publish_to: none
 
 environment:
@@ -25,7 +25,7 @@ workspace:
   - backend
 
 melos:
-  name: finvault
+  name: summi
 
   packages:
     - app

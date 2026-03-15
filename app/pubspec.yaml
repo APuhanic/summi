@@ -1,5 +1,5 @@
-name: finvault_app
-description: FinVault — personal finance tracking app
+name: summi_app
+description: Summi — personal finance tracking app
 publish_to: none
 version: 0.1.0+1
 resolution: workspace
