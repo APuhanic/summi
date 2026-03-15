@@ -1,5 +1,5 @@
-name: finvault_app
-description: FinVault — personal finance tracking app
+name: summi_app
+description: Summi — personal finance tracking app
 publish_to: none
 version: 0.1.0+1
 resolution: workspace
@@ -14,6 +14,8 @@ dependencies:
     path: ../packages/features/analytics
   api:
     path: ../packages/api
+  auth:
+    path: ../packages/features/auth
   budgets:
     path: ../packages/features/budgets
   common:

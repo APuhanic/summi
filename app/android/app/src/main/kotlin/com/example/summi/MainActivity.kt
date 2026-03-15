@@ -1,4 +1,4 @@
-package com.example.finvault
+package com.example.summi
 
 import io.flutter.embedding.android.FlutterActivity
 

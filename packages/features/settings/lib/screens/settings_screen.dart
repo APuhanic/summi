@@ -1,3 +1,4 @@
+import 'package:auth/auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:local_storage/local_storage.dart';
@@ -28,6 +29,12 @@ class SettingsScreen extends ConsumerWidget {
             leading: const Icon(Icons.info),
             title: const Text('About'),
             onTap: () {},
+          ),
+          const Divider(),
+          ListTile(
+            leading: const Icon(Icons.logout),
+            title: const Text('Sign out'),
+            onTap: () => ref.read(authProvider.notifier).signOut(),
           ),
         ],
       ),

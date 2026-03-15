@@ -7,6 +7,8 @@ environment:
   sdk: ^3.11.1
 
 dependencies:
+  auth:
+    path: ../auth
   common:
     path: ../../../packages/common
   components:

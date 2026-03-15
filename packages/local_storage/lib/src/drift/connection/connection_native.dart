@@ -8,7 +8,7 @@ import 'package:path_provider/path_provider.dart';
 QueryExecutor openConnection() {
   return LazyDatabase(() async {
     final dbFolder = await getApplicationDocumentsDirectory();
-    final file = File(p.join(dbFolder.path, 'finvault.sqlite'));
+    final file = File(p.join(dbFolder.path, 'summi.sqlite'));
     return NativeDatabase.createInBackground(file);
   });
 }

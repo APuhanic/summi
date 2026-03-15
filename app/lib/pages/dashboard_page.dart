@@ -16,7 +16,7 @@ class DashboardPage extends ConsumerWidget {
     final budgetsState = ref.watch(budgetsProvider);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('FinVault')),
+      appBar: AppBar(title: const Text('Summi')),
       body: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
